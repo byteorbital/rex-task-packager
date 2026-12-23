@@ -2,22 +2,14 @@
 
 `rex-task-packager` 把指定目录中的任务整理成 ReX 交付 ZIP，并生成对应的 SHA-256 校验文件。可处理已整理的 ReX 交付目录、Harbor 任务目录或已有任务材料的普通项目。脚本使用 Python 3.11+ 标准库。
 
-## 安装
-
-有私有仓库读取权限时，在任务项目根目录运行以下命令，将 Skill 安装到当前项目。Windows PowerShell、macOS 和 Linux 都可以使用该命令。
-
-```bash
-git clone https://github.com/byteorbital/rex-task-packager.git .agents/skills/rex-task-packager
-```
-
-在 Codex 中打开该项目，通过 `$` 选择 `rex-task-packager`。新装后如果未显示，重启 Codex。 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
-
 ## 完整使用提示词
 
-替换下面的源目录和输出路径，把整段复制到 Codex。
+首次安装需要 GitHub 仓库读取权限。替换下面的源目录和输出路径，把整段复制到 Codex，即可从安装开始完成打包。
 
 ```text
-使用 $rex-task-packager，把 D:\projects\my-task 打包成 ReX 任务包。
+请从 https://github.com/byteorbital/rex-task-packager 下载并安装这个 Codex Skill。若已安装，直接复用。读取安装目录中的 SKILL.md，按其中的流程继续完成以下任务。
+
+将 D:\projects\my-task 打包成 ReX 任务包。
 输出 ZIP 到 D:\releases\my-task-0.1.0.zip，压缩包上限为 600 MB（600,000,000 字节）。
 
 先检查源目录。已有 ReX 或 Harbor 任务结构时保留原有任务配置、输入和评测。普通项目则使用暂存目录，根据现有材料整理任务说明、运行环境、可见输入、评测入口和交付 README。若缺少影响交付的关键信息，请列出具体缺项。
@@ -26,6 +18,16 @@ git clone https://github.com/byteorbital/rex-task-packager.git .agents/skills/re
 
 最后给出 ZIP 和校验文件路径、实际大小、主要内容，以及已完成的校验和任务验证结果。
 ```
+
+## 手动安装（可选）
+
+也可以在项目根目录运行以下命令，将 Skill 安装到当前项目。
+
+```bash
+git clone https://github.com/byteorbital/rex-task-packager.git .agents/skills/rex-task-packager
+```
+
+在 Codex 中打开项目后即可使用上面的提示词。如果新装的 Skill 未显示，重启 Codex。 [Codex Skill 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ## 输入与交付布局
 
