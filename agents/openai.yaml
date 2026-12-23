@@ -1,0 +1,3 @@
+interface:
+  display_name: "ReX 任务包打包"
+  short_description: "将指定路径下的 Harbor 任务整理成可交付的 ReX ZIP 和校验文件"
